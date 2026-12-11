@@ -365,6 +365,7 @@ export function SingingPractice({
           <button
             type="button"
             className="primary-button"
+            data-tv-entry
             onClick={handleStart}
             disabled={!audio.isReady}
           >

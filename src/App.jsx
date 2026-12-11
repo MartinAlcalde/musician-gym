@@ -18,6 +18,8 @@ import { useKeyboard } from './hooks/useKeyboard.js'
 import { useAutoMode } from './hooks/useAutoMode.js'
 import { useScreenWakeLock } from './hooks/useScreenWakeLock.js'
 import { useManagedTimeouts } from './hooks/useManagedTimeouts.js'
+import { useTvMode } from './hooks/useTvMode.js'
+import { useSpatialNavigation } from './hooks/useSpatialNavigation.js'
 import {
   labelForMidi,
   flashKey,
@@ -34,6 +36,7 @@ import {
 } from './utils/constants.js'
 import { useI18n } from './i18n/I18nContext.jsx'
 import './App.css'
+import './tv-mode.css'
 
 const savePreference = (key, value) => {
   try {
@@ -62,6 +65,8 @@ const getInitialArea = () => {
   const requestedArea = globalThis.location?.hash?.slice(1)
   return APP_AREAS.has(requestedArea) ? requestedArea : 'ear'
 }
+
+const TYPING_TARGET_SELECTOR = 'button, input, select, textarea, [contenteditable="true"]'
 
 const legacyGamepadInputId = testData => {
   if (testData.type !== 'gamepad') return null
@@ -136,6 +141,7 @@ function App() {
   })
   const screenWakeLock = useScreenWakeLock()
   const manualTimers = useManagedTimeouts()
+  const { tvMode, setTvMode } = useTvMode()
   const {
     isSupported: isWakeLockSupported,
     isActive: isWakeLockActive,
@@ -165,6 +171,17 @@ function App() {
   ), [scaleType, tonicMidi])
 
   const handleKeyboardKeyDown = keyboard.handleKeyDown
+  const getMidiForEvent = keyboard.getMidiForEvent
+  const isMappingKey = keyboard.waitingMapMidi !== null
+
+  // Key mapping and keys already mapped to notes keep priority over D-pad navigation.
+  const shouldIgnoreTvNavigation = useCallback(event => {
+    if (isMappingKey) return true
+    if (activeArea !== 'ear' || getMidiForEvent(event) === null) return false
+    return !(event.target instanceof Element && event.target.closest(TYPING_TARGET_SELECTOR))
+  }, [activeArea, getMidiForEvent, isMappingKey])
+
+  useSpatialNavigation({ enabled: tvMode, shouldIgnoreEvent: shouldIgnoreTvNavigation })
 
   // Keyboard event handler
   useEffect(() => {
@@ -497,6 +514,8 @@ function App() {
       <AppNavigation
         activeArea={activeArea}
         isOpen={navigationOpen}
+        tvMode={tvMode}
+        onToggleTvMode={() => setTvMode(!tvMode)}
         onSelectArea={handleAreaChange}
         onClose={() => setNavigationOpen(false)}
         onOpenSettings={() => {

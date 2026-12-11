@@ -25,7 +25,6 @@ export const Piano = forwardRef(function Piano({
     const positionBlackKeys = () => {
       if (!pianoRef.current) return
       
-      const pianoRect = pianoRef.current.getBoundingClientRect()
       const styles = getComputedStyle(pianoRef.current)
       const gap = parseFloat(styles.getPropertyValue('--gap')) || 2
       
@@ -34,9 +33,8 @@ export const Piano = forwardRef(function Piano({
         const whiteEl = pianoRef.current.querySelector(`.key.white[data-midi="${whiteMidi}"]`)
         if (!whiteEl) return
         
-        const wRect = whiteEl.getBoundingClientRect()
-        const left = (wRect.left - pianoRect.left) + pianoRef.current.scrollLeft
-          + whiteEl.offsetWidth - (black.offsetWidth / 2) + (gap / 2)
+        // Offsets stay in layout pixels; bounding rects are scaled when an ancestor is zoomed.
+        const left = whiteEl.offsetLeft + whiteEl.offsetWidth - (black.offsetWidth / 2) + (gap / 2)
         black.style.left = `${left}px`
       })
     }
@@ -47,11 +45,8 @@ export const Piano = forwardRef(function Piano({
       const lastKey = pianoRef.current.querySelector(`[data-midi="${Math.max(...exerciseSet)}"]`)
       if (!firstKey || !lastKey) return
 
-      const pianoRect = pianoRef.current.getBoundingClientRect()
-      const firstRect = firstKey.getBoundingClientRect()
-      const lastRect = lastKey.getBoundingClientRect()
-      const firstCenter = firstRect.left - pianoRect.left + pianoRef.current.scrollLeft + firstRect.width / 2
-      const lastCenter = lastRect.left - pianoRect.left + pianoRef.current.scrollLeft + lastRect.width / 2
+      const firstCenter = firstKey.offsetLeft + firstKey.offsetWidth / 2
+      const lastCenter = lastKey.offsetLeft + lastKey.offsetWidth / 2
       const desiredLeft = ((firstCenter + lastCenter) / 2) - pianoRef.current.clientWidth / 2
       pianoRef.current.scrollLeft = Math.max(0, Math.min(
         desiredLeft,

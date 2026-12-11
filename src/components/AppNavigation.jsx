@@ -7,7 +7,15 @@ const TRAINING_AREAS = [
   { id: 'rhythm', number: '03' }
 ]
 
-export function AppNavigation({ activeArea, isOpen, onSelectArea, onOpenSettings, onClose }) {
+export function AppNavigation({
+  activeArea,
+  isOpen,
+  tvMode = false,
+  onSelectArea,
+  onOpenSettings,
+  onToggleTvMode,
+  onClose
+}) {
   const { locale, setLocale, t } = useI18n()
 
   return (
@@ -58,6 +66,9 @@ export function AppNavigation({ activeArea, isOpen, onSelectArea, onOpenSettings
       </nav>
 
       <footer className="sidebar-footer">
+        <button type="button" className="sidebar-tv-toggle" aria-pressed={tvMode} onClick={onToggleTvMode}>
+          <span className="sidebar-tv-glyph" aria-hidden="true" /> {t('tv.mode')}
+        </button>
         <div>
           <button
             type="button"

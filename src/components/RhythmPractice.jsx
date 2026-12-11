@@ -624,6 +624,7 @@ export function RhythmPractice({ screenWakeLock }) {
             <button
               type="button"
               className={`rhythm-play ${playing ? 'playing' : ''}`}
+              data-tv-entry
               onClick={() => playing ? pausePlayback() : void startPlayback()}
               aria-pressed={playing}
             >
