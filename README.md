@@ -45,6 +45,12 @@ No es un dispositivo médico ni reemplaza una evaluación clínica.
 
 La interfaz está disponible en español e inglés, tiene temas claro y oscuro y puede instalarse como PWA. Los ajustes, estadísticas y patrones recientes se guardan en `localStorage`.
 
+### Modo TV
+
+Para practicar frente a un televisor, activá **Modo TV** al pie de la navegación lateral o abrí la aplicación con `?tv=1` (o la dirección corta `/tv`); `?tv=0` lo apaga. La elección queda guardada y en navegadores de televisores se activa sola.
+
+La interfaz se agranda para leerse a distancia y cada área de práctica entra en una pantalla 16:9. Con el control remoto, las flechas mueven el foco entre los controles y OK activa el que está enfocado; en un deslizador, izquierda y derecha cambian el valor.
+
 ## Desarrollo local
 
 Requiere Node.js 22.22.2 o superior.

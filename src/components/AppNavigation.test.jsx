@@ -23,4 +23,26 @@ describe('AppNavigation', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ear' }))
     expect(onSelectArea).toHaveBeenCalledWith('ear')
   })
+
+  it('offers a TV mode toggle that reflects its state', () => {
+    const onToggleTvMode = vi.fn()
+    const props = {
+      activeArea: 'ear',
+      isOpen: false,
+      onSelectArea: vi.fn(),
+      onOpenSettings: vi.fn(),
+      onToggleTvMode,
+      onClose: vi.fn()
+    }
+    const { rerender } = render(<AppNavigation {...props} />)
+
+    const toggle = screen.getByRole('button', { name: 'TV mode' })
+    expect(toggle.getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(toggle)
+    expect(onToggleTvMode).toHaveBeenCalledTimes(1)
+
+    rerender(<AppNavigation {...props} tvMode />)
+    expect(screen.getByRole('button', { name: 'TV mode' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getAllByRole('button', { name: 'Open settings' })).toHaveLength(1)
+  })
 })

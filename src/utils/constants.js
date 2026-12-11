@@ -206,6 +206,7 @@ export const STORAGE_KEYS = {
   RESOLVE: 'fet-resolve',
   NOTATION: 'fet-notation',
   DARK_THEME: 'fet-dark-theme',
+  TV_MODE: 'fet-tv-mode',
   AUTO_MODE: 'fet-auto-mode',
   AUTO_INTERVAL: 'fet-auto-interval',
   SHOW_ANSWER: 'fet-show-answer',

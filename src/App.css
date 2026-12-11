@@ -2455,6 +2455,16 @@ body {
 .sidebar-footer button + button { justify-content: flex-end; }
 .sidebar-footer button:hover:not(:disabled) { background: transparent; color: #f4f4ed; }
 .sidebar-footer button span { color: #dbe97c; font: 750 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sidebar-footer .sidebar-tv-toggle { width: 100%; margin-bottom: 4px; }
+.sidebar-footer .sidebar-tv-toggle[aria-pressed="true"] { color: #f4f4ed; }
+.sidebar-footer .sidebar-tv-glyph {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.sidebar-footer .sidebar-tv-toggle[aria-pressed="true"] .sidebar-tv-glyph { background: currentColor; }
 
 .app-workspace {
   grid-column: 2;

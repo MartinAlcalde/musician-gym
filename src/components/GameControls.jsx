@@ -22,6 +22,7 @@ export function GameControls({
       <div className="row game-actions">
         <button
           id="start"
+          data-tv-entry
           onClick={onStart}
           disabled={!startEnabled}
         >

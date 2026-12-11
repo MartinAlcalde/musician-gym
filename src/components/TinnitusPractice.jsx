@@ -297,6 +297,7 @@ export function TinnitusPractice({ screenWakeLock }) {
                 <button
                   type="button"
                   className="primary-button"
+                  data-tv-entry
                   onClick={handlePlayback}
                   disabled={!audio.fileName || !audio.isSupported}
                 >

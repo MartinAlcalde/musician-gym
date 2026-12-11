@@ -1,0 +1,285 @@
+/* TV mode: the app is laid out on a 1280×720 canvas and the body is zoomed to fill the screen (see useTvMode).
+   Viewport units ignore that zoom, so every size that depends on vw/vh is restated here in canvas pixels. */
+
+html.tv .app-shell {
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: var(--tv-h, 720px);
+}
+
+html.tv .app-sidebar { width: 232px; padding: 0 18px; }
+html.tv .sidebar-header { min-height: 76px; }
+html.tv .sidebar-brand strong { font-size: 18px; }
+html.tv .sidebar-brand small { font-size: 10px; letter-spacing: .05em; white-space: nowrap; }
+html.tv .sidebar-nav { padding: 20px 0 12px; }
+html.tv .sidebar-nav > p { font-size: 11px; }
+html.tv .sidebar-nav > p.sidebar-tools-label { margin-top: 24px; }
+html.tv .sidebar-nav > button { grid-template-columns: 30px minmax(0, 1fr) auto; min-height: 62px; }
+html.tv .sidebar-nav > button.active::before { left: -18px; width: 4px; }
+html.tv .sidebar-index { font-size: 13px; }
+html.tv .sidebar-nav-copy strong { font-size: 20px; }
+html.tv .sidebar-nav-copy small { display: none; }
+html.tv .sidebar-arrow { font-size: 16px; }
+html.tv .sidebar-footer { padding: 12px 0 16px; }
+html.tv .sidebar-footer button { padding: 9px 0; font-size: 15px; }
+html.tv .sidebar-footer button span { font-size: 13px; }
+
+html.tv .app-workspace { min-height: var(--tv-h, 720px); }
+html.tv .workspace-canvas { width: 100%; padding: 14px 20px; }
+
+html.tv .practice-content,
+html.tv .singing-practice,
+html.tv .tinnitus-practice { padding: 14px 20px 16px; }
+
+html.tv .eyebrow { font-size: 12px; }
+html.tv .workspace-heading h2,
+html.tv .section-intro h2 { max-width: none; font-size: 30px; }
+html.tv .workspace-heading p:last-child,
+html.tv .section-intro > p:last-child { display: none; }
+
+/* Focus has to be visible from across the room, on the dark rail and on the light cards alike. */
+html.tv a:focus,
+html.tv button:focus,
+html.tv select:focus,
+html.tv summary:focus,
+html.tv input:focus,
+html.tv [tabindex]:focus {
+  outline: 4px solid #3b82f6;
+  outline-offset: 3px;
+}
+html.tv a:focus:not(:focus-visible),
+html.tv button:focus:not(:focus-visible),
+html.tv select:focus:not(:focus-visible),
+html.tv summary:focus:not(:focus-visible),
+html.tv input:focus:not(:focus-visible),
+html.tv [tabindex]:focus:not(:focus-visible) { outline: none; }
+html.tv .sidebar-nav > button:focus,
+html.tv .sidebar-footer button:focus,
+html.tv .key:focus { outline-offset: -4px; }
+html.tv .key:focus { outline-width: 5px; z-index: 4; }
+html.tv .warmup-card:focus-within,
+html.tv .routine-block:focus-within,
+html.tv .audio-file-picker:focus-within {
+  outline: 4px solid #3b82f6;
+  outline-offset: 2px;
+}
+html.tv .warmup-card input:focus,
+html.tv .routine-block input:focus { outline: none; }
+
+/* Shared musical context panel */
+html.tv .workspace-heading { margin-bottom: 0; padding-bottom: 8px; }
+html.tv .musical-context { margin-bottom: 12px; padding: 12px 14px; }
+html.tv .practice-content > .musical-context,
+html.tv .singing-practice > .musical-context { margin-top: 10px; }
+html.tv .musical-context-heading { margin-bottom: 6px; }
+html.tv .musical-context-heading h2 { font-size: 17px; }
+html.tv .musical-context-heading p { display: none; }
+html.tv .context-badge { font-size: 13px; }
+html.tv .training-range label { font-size: 15px; }
+html.tv .training-range select { min-height: 46px; font-size: 18px; }
+html.tv .scale-summary { margin-top: 8px; font-size: 16px; }
+html.tv .scale-summary span { display: none; }
+
+/* Ear */
+html.tv .game-actions button { min-height: 54px; padding: 10px 22px; font-size: 20px; }
+html.tv .piano {
+  --white-w: 62px;
+  --white-h: 236px;
+  --black-w: 36px;
+  --black-h: 146px;
+  margin-top: 14px;
+}
+html.tv .key .label { bottom: 10px; font-size: 18px; }
+html.tv .key.black .label { font-size: 14px; }
+html.tv .feedback { height: 36px; margin-top: 12px; font-size: 26px; }
+html.tv .stat { margin-top: 6px; font-size: 18px; }
+
+/* Voice: setup on the left, the player on the right, so everything stays on one screen. */
+html.tv .singing-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-rows: auto auto auto auto auto;
+  column-gap: 20px;
+  align-items: start;
+}
+html.tv .singing-practice > .section-intro { grid-column: 1 / -1; grid-row: 1; }
+html.tv .singing-practice > .section-intro h2 { font-size: 26px; }
+html.tv .singing-practice > .musical-context { grid-column: 1; grid-row: 2; margin-bottom: 8px; padding: 10px 14px; }
+html.tv .singing-practice .musical-context-heading { display: none; }
+html.tv .warmup-picker { grid-column: 1; grid-row: 3; margin-bottom: 8px; }
+html.tv .routine-block-picker { grid-column: 1; grid-row: 4; margin-bottom: 0; }
+html.tv .warmup-options { grid-column: 1; grid-row: 4; margin-bottom: 0; }
+html.tv .warmup-player { grid-column: 2; grid-row: 2 / 5; align-self: stretch; margin-top: 10px; }
+html.tv .voice-safety { grid-column: 1 / -1; grid-row: 5; margin-top: 6px; }
+html.tv .routine-block-picker ~ .warmup-options { grid-column: 2; margin-top: 2px; }
+html.tv .routine-block-picker ~ .warmup-player { grid-row: 2 / 4; }
+html.tv .routine-block-picker ~ .warmup-options label { font-size: 14px; }
+html.tv .routine-block-picker ~ .warmup-options select { min-height: 38px; font-size: 15px; }
+
+/* The guided routine adds a block picker, so its player puts the note beside the details. */
+html.tv .routine-block-picker ~ .warmup-player .warmup-now {
+  grid-template-columns: auto minmax(0, auto);
+  justify-content: center;
+  justify-items: start;
+  column-gap: 18px;
+  min-height: 140px;
+  padding: 10px 14px;
+  text-align: left;
+}
+html.tv .routine-block-picker ~ .warmup-player .warmup-now .muted { grid-column: 1 / -1; justify-self: center; text-align: center; }
+html.tv .routine-block-picker ~ .warmup-player .warmup-now strong { grid-column: 1; grid-row: 2 / 5; font-size: 76px; }
+html.tv .routine-block-picker ~ .warmup-player .warmup-now > span:not(.muted) { grid-column: 2; font-size: 26px; }
+html.tv .routine-block-picker ~ .warmup-player .warmup-now > span:not(.muted):last-child { grid-row: 2 / 5; }
+html.tv .routine-block-picker ~ .warmup-player .warmup-now small { grid-column: 2; margin-top: 0; font-size: 16px; line-height: 1.25; }
+html.tv .routine-block-picker ~ .warmup-player .warmup-transport .primary-button { min-height: 52px; }
+
+html.tv .warmup-picker legend,
+html.tv .warmup-options legend,
+html.tv .routine-block-picker legend { margin-bottom: 7px; font-size: 16px; }
+html.tv .warmup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+html.tv .warmup-card { min-height: 0; padding: 8px 12px; }
+html.tv .warmup-card.routine { grid-column: auto; }
+html.tv .warmup-card strong { font-size: 17px; }
+html.tv .warmup-card span { display: none; }
+html.tv .warmup-card small { overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+html.tv .warmup-card input { width: 18px; height: 18px; }
+html.tv .routine-source { margin-top: 5px; font-size: 13px; }
+html.tv .routine-flow { display: none; }
+html.tv .routine-block-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+html.tv .routine-block { grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: center; padding: 5px 10px; }
+html.tv .routine-block input { width: 18px; height: 18px; margin: 0; }
+html.tv .routine-block strong { font-size: 16px; line-height: 1.2; }
+html.tv .routine-block span { display: none; }
+html.tv .warmup-options { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+html.tv .warmup-options label { align-content: start; min-width: 0; font-size: 15px; }
+html.tv .warmup-options label:first-of-type { grid-column: 1 / -1; }
+html.tv .warmup-options label small { font-size: 13px; }
+html.tv .warmup-options select { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; }
+
+html.tv .warmup-player { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 14px; }
+html.tv .warmup-now { min-height: 200px; padding: 14px; }
+html.tv .warmup-now .muted { font-size: 20px; }
+html.tv .warmup-now strong { font-size: 104px; line-height: 1; }
+html.tv .warmup-now > span:not(.muted) { font-size: 30px; }
+html.tv .warmup-now small { font-size: 17px; }
+html.tv .warmup-transport .primary-button { min-height: 58px; font-size: 22px; }
+html.tv .seek-control > span { font-size: 15px; }
+html.tv .warmup-status { font-size: 16px; }
+html.tv .voice-safety { padding: 5px 12px; font-size: 14px; line-height: 1.35; }
+
+/* Rhythm */
+html.tv .rhythm-practice { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+html.tv .rhythm-practice > * { grid-column: 1 / -1; }
+/* While the options are closed they share a row with the pattern history. */
+html.tv .rhythm-practice > .rhythm-more:not([open]):not(:last-child) { grid-column: 1; }
+html.tv .rhythm-practice > .rhythm-more:not([open]) + .rhythm-history { grid-column: 2; }
+html.tv .rhythm-intro { padding: 0 4px; }
+html.tv .rhythm-intro h2 { font-size: 30px; }
+html.tv .rhythm-shortcuts { display: none; }
+html.tv .rhythm-setup { grid-template-columns: 1.55fr 1.6fr .75fr 1.1fr .85fr; padding: 10px 12px; }
+html.tv .rhythm-control { font-size: 14px; white-space: nowrap; }
+html.tv .rhythm-control > span,
+html.tv .rhythm-control-label { min-height: 16px; }
+html.tv .rhythm-control select { min-height: 44px; padding-right: 4px; padding-left: 8px; font-size: 15px; }
+html.tv .segmented-control button { min-height: 38px; padding: 6px 3px; font-size: 14px; }
+html.tv .rhythm-setup .segmented-control { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+html.tv .rhythm-setup .rhythm-practice-target { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.6fr); }
+html.tv .rhythm-level-control output { font-size: 20px; }
+html.tv .rhythm-level-control small { font-size: 12px; }
+html.tv .rhythm-stage-heading { padding: 16px 24px 12px; }
+html.tv .rhythm-stage-heading p { font-size: 14px; }
+html.tv .rhythm-stage-heading h3 { font-size: 30px; }
+html.tv .rhythm-live-status { font-size: 14px; }
+html.tv .rhythm-live-status strong { width: 34px; height: 34px; font-size: 16px; }
+html.tv .rhythm-live-status i { width: 9px; height: 9px; }
+html.tv .rhythm-pattern-scroller { padding-bottom: 16px; }
+/* Sixteen steps (4/4 in sixteenths) still fit the canvas without sideways scrolling. */
+html.tv .rhythm-pattern-board { min-width: max(100%, calc(var(--rhythm-step-count) * 56px)); }
+html.tv .rhythm-count-grid span { font-size: 18px; }
+html.tv .rhythm-step { min-height: 160px; }
+html.tv .rhythm-step > strong { font-size: 72px; }
+html.tv .rhythm-step > small { bottom: 16px; font-size: 13px; }
+html.tv .rhythm-accent { width: 26px; height: 26px; font-size: 14px; }
+html.tv .rhythm-feet { padding-bottom: 14px; }
+html.tv .rhythm-feet > strong { font-size: 14px; }
+html.tv .rhythm-feet span { font-size: 18px; }
+html.tv .rhythm-feet span small { font-size: 12px; }
+html.tv .rhythm-transport { padding: 12px 24px; }
+html.tv .rhythm-main-actions button { min-height: 54px; padding: 8px 20px; font-size: 18px; }
+html.tv .rhythm-play { min-width: 170px; }
+html.tv .rhythm-play > span { margin-right: 8px; }
+html.tv .rhythm-tempo > button { width: 46px; height: 46px; font-size: 28px; }
+html.tv .rhythm-tempo label strong { font-size: 32px; }
+html.tv .rhythm-tempo label span { font-size: 13px; }
+html.tv .rhythm-message { font-size: 15px; }
+html.tv .rhythm-more > summary { padding: 11px 17px; }
+html.tv .rhythm-more > summary strong { font-size: 17px; }
+html.tv .rhythm-more > summary small { font-size: 14px; }
+html.tv .rhythm-preset-picker strong,
+html.tv .rhythm-option strong,
+html.tv .rhythm-accent-focus strong,
+html.tv .rhythm-history header h3 { font-size: 16px; }
+html.tv .rhythm-preset-picker small,
+html.tv .rhythm-option small,
+html.tv .rhythm-accent-focus small,
+html.tv .rhythm-history button small { font-size: 13px; }
+html.tv .rhythm-history header span { display: none; }
+html.tv .rhythm-preset-picker select,
+html.tv .rhythm-accent-focus select { min-height: 44px; font-size: 15px; }
+html.tv .rhythm-option input { width: 40px; height: 24px; }
+html.tv .rhythm-tools button { padding: 10px 14px; font-size: 15px; }
+html.tv .rhythm-history button strong { font-size: 15px; }
+
+/* Tinnitus: tone matching and file choice on the left, the filtered player on the right. */
+html.tv .tinnitus-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 14px;
+  align-items: start;
+}
+html.tv .tinnitus-heading-row { margin-bottom: 6px; }
+html.tv .evidence-button { font-size: 15px; }
+html.tv .tinnitus-step { margin: 0; padding: 10px 14px; }
+html.tv .step-heading { margin-bottom: 9px; }
+html.tv .step-heading h3 { font-size: 18px; }
+html.tv .step-heading p { font-size: 15px; }
+html.tv .frequency-readout { font-size: 22px; }
+html.tv .frequency-scale { font-size: 13px; }
+html.tv .frequency-actions { margin-top: 9px; }
+html.tv .frequency-actions > label,
+html.tv .filter-options label { font-size: 15px; }
+html.tv .frequency-actions > button { font-size: 16px; }
+html.tv .frequency-input input { min-height: 42px; }
+html.tv .inline-safety { margin-top: 8px; font-size: 14px; line-height: 1.35; }
+html.tv .audio-file-picker { padding: 11px 14px; }
+html.tv .audio-file-picker strong { font-size: 16px; }
+html.tv .audio-file-picker small { font-size: 14px; }
+html.tv .audio-playlist ol { max-height: 96px; }
+html.tv .compact-toggle { font-size: 15px; }
+html.tv .compact-toggle input { width: 18px; height: 18px; }
+html.tv .notch-visual strong { font-size: 15px; }
+html.tv .filter-options { gap: 10px; margin-top: 10px; }
+html.tv .filter-range-help { font-size: 13px; }
+html.tv .notched-player { flex-wrap: wrap; gap: 8px 12px; margin-top: 10px; }
+html.tv .notched-player .primary-button { min-height: 50px; font-size: 18px; }
+html.tv .playlist-transport button { min-height: 50px; }
+html.tv .audio-timeline { flex: 1 1 100%; }
+html.tv .audio-timeline span { font-size: 14px; }
+html.tv .audio-error { font-size: 14px; }
+html.tv .tinnitus-compact-note { margin-top: 6px; font-size: 14px; }
+html.tv .tinnitus-step:nth-child(1) { grid-column: 1; grid-row: 1; }
+html.tv .tinnitus-step:nth-child(2) { grid-column: 1; grid-row: 2; }
+html.tv .tinnitus-step:nth-child(3) { grid-column: 2; grid-row: 1 / 3; align-self: stretch; }
+
+/* Dialogs size themselves in vh, which the zoom would stretch past the screen. */
+html.tv .settings-modal,
+html.tv .tinnitus-info-modal,
+html.tv .exercise-selector-modal { max-height: calc(var(--tv-h, 720px) - 40px); }
+html.tv .exercise-selector-modal { padding: 16px 22px; }
+html.tv .exercise-selector-header { margin-bottom: 12px; padding-bottom: 8px; }
+html.tv .exercise-grid { gap: 10px; margin-bottom: 12px; }
+html.tv .exercise-card { padding: 11px 14px; }
+html.tv .exercise-card-header,
+html.tv .exercise-description { margin-bottom: 6px; }
+html.tv .exercise-selector-footer { padding-top: 10px; }
+html.tv .settings-content,
+html.tv .tinnitus-info-content { max-height: calc(var(--tv-h, 720px) - 40px - 78px); }
